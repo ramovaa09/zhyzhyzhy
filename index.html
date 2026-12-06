@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050914">
+  <title>Цифровые услуги — учебная симуляция SafeQR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="training-strip">УЧЕБНАЯ СИМУЛЯЦИЯ SAFEQR · НЕ ГОСУСЛУГИ</div>
+  <header class="topbar">
+    <div class="profile"><span class="avatar">У</span><span>Ульяна</span><span class="chevron">›</span></div>
+    <div class="top-icons"><span aria-label="Поиск">⌕</span><span aria-label="Уведомления">♧<i></i></span><span class="qr">▦</span></div>
+  </header>
+
+  <main>
+    <nav class="quick-links" aria-label="Быстрые действия">
+      <span>Запись к врачу</span><span>Поступление в колледж</span><span>Мои документы</span>
+    </nav>
+
+    <section class="promo-grid">
+      <article class="promo blue"><div class="art">▣</div><b>Доступ к важным сайтам</b></article>
+      <article class="promo mint"><div class="art">◇</div><b>Защита близких от взлома</b></article>
+      <article class="promo peach"><div class="art">₽</div><b>Проверка начислений</b></article>
+    </section>
+
+    <section class="notice">
+      <div class="notice-heading"><span class="dot"></span> Новое уведомление</div>
+      <h1>Поступило сообщение</h1>
+      <p>Для учебного примера доступно уведомление о начислении. Проверьте источник, прежде чем переходить по ссылке.</p>
+      <button id="openNotice" class="primary">Открыть уведомление <span>→</span></button>
+      <small>Это вымышленное сообщение, никаких выплат или начислений не существует.</small>
+    </section>
+
+    <section class="panel">
+      <h2>Документы для предъявления</h2>
+      <div class="doc-grid">
+        <div><span class="doc-icon passport">✦</span><b>Паспорт</b></div>
+        <div><span class="doc-icon insurance">✚</span><b>Полис ОМС</b></div>
+        <div><span class="doc-icon snils">◇</span><b>СНИЛС</b></div>
+        <div><span class="doc-icon all">▤</span><b>Все</b></div>
+      </div>
+    </section>
+
+    <section class="panel services">
+      <h2>Сервисы и приложения</h2>
+      <div class="service-grid">
+        <div><span>♡</span><b>Здоровье</b></div>
+        <div><span>⌑</span><b>Авто</b></div>
+        <div><span>▤</span><b>Моя школа</b></div>
+        <div><span>◇</span><b>Другие</b></div>
+      </div>
+    </section>
+
+    <section class="safeqr">
+      <div class="safeqr-mark">✓</div>
+      <div><b>SafeQR</b><p>Проверяйте ссылки и QR-коды до перехода.</p></div>
+      <button class="secondary" id="learnMore">Как распознать обман?</button>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <div class="active"><span>⌂</span>Главная</div><div><span>▦</span>Услуги</div>
+    <div class="center"><span>◈</span></div><div><span>▱</span>Платежи</div><div><span>▤</span>Документы</div>
+  </nav>
+
+  <section class="modal hidden" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="sheet">
+      <button class="close" id="closeModal" aria-label="Закрыть">×</button>
+      <div class="warning-icon">!</div>
+      <div class="eyebrow">УЧЕБНОЕ УВЕДОМЛЕНИЕ</div>
+      <h2 id="modalTitle">Требуется уточнить сведения</h2>
+      <p>Вам предлагается перейти на страницу «подтверждения начисления». Это специально созданный пример подозрительного сообщения.</p>
+      <div class="fake-link"><span>Ссылка из сообщения</span><b>gos-uslugi-check.example</b></div>
+      <p class="hint">Домен отличается от ожидаемого официального адреса. Не вводите личные данные на незнакомых сайтах.</p>
+      <button class="danger" id="followDemo">Продолжить демонстрацию</button>
+      <button class="text-button" id="inspect">Сначала проверить ссылку</button>
+    </div>
+  </section>
+
+  <section class="modal hidden" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="sheet result-sheet">
+      <button class="close" id="closeResult" aria-label="Закрыть">×</button>
+      <div class="result-badge">SAFEQR · РАЗБОР</div>
+      <div class="result-symbol">!</div>
+      <h2 id="resultTitle">Остановитесь: это учебный пример фишинга</h2>
+      <p>В реальной ситуации переход по такой ссылке может привести на поддельную страницу, созданную для получения личной информации.</p>
+      <ul>
+        <li><b>Подозрительный домен:</b> адрес не подтверждает связь с официальным сервисом.</li>
+        <li><b>Игра на срочности:</b> сообщение подталкивает действовать, не проверяя источник.</li>
+        <li><b>Неожиданное требование:</b> просьба «уточнить сведения» — повод остановиться и проверить сообщение.</li>
+      </ul>
+      <div class="lesson"><b>Главный вывод</b><br>Знакомый дизайн не доказывает подлинность сайта. Проверяйте адрес и источник независимо от оформления.</div>
+      <button class="primary full" id="finish">Вернуться на главную</button>
+    </div>
+  </section>
+
+  <section class="toast hidden" id="toast" role="status"></section>
+  <script src="app.js"></script>
+</body>
+</html>
